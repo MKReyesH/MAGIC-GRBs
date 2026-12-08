@@ -28,7 +28,6 @@ col 4: number
 col 5: number
 col 6: number 
 col 7: number 
-col 8: number 
 col 9: number 
 col 10: number 
 col 11: number 
