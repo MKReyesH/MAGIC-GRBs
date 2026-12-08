@@ -2,6 +2,8 @@
 title: 'MAGIC-GRBs-Table-Universe-2026 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24177932.svg)](https://doi.org/10.5281/zenodo.24177932)'
 ---
 
+Table 1 of the paper "Gamma-ry Bursts Observations with The MAGIC Florian Goebel Telescopes". 
+
 # MAGIC observations of gamma-ray bursts (2005–2026)
 
 Compilation of published observational results from the MAGIC Collaboration, including entries with results awaiting publication as marked in the source table. This is not a complete list of all MAGIC GRB observations; only the ones published up to now (November 2026).
@@ -28,8 +30,10 @@ col 6: number
 col 7: number 
 col 8: number 
 col 9: number 
-col 10: string
-col 11: inspire
+col 10: number 
+col 11: number 
+col 12: string
+col 13: inspire
 ~~~
 
 ## Column definitions and notes
