@@ -15,7 +15,7 @@ Compilation of published observational results from the MAGIC Collaboration, inc
 ## Observational results
 
 ~~~ {.dynamic-table}
-src: data/Examples/table.csv
+src: data/table.csv
 searchable: true
 show-biblio: expanded
 col 0: simbad
@@ -29,7 +29,7 @@ col 7: number
 col 8: number 
 col 9: number 
 col 10: string
-col 11: string
+col 11: inspire
 ~~~
 
 ## Column definitions and notes
