@@ -1,0 +1,7 @@
+---
+title: 'Scientific Wiki Template'
+---
+
+Welcome to the Scientific Wiki landing page.
+
+{{< include README.md >}}
