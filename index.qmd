@@ -20,19 +20,19 @@ Compilation of published observational results from the MAGIC Collaboration, inc
 src: data/table.csv
 searchable: true
 show-biblio: expanded
-col 0: simbad
-col 1: number
-col 2: number
-col 3: number
-col 4: number
-col 5: number
-col 6: number 
-col 7: number 
-col 9: number 
-col 10: number 
-col 11: number 
-col 12: string
-col 13: inspire
+col 0: simbad, head="Source"
+col 1: number, head=$z$
+col 2: number, head=$t_\text{delay}$
+col 3: number, head=$t_\text{obs}$
+col 4: number, head=$E_\text{min}\;\text{[GeV]}$
+col 5: number, head=$E_\text{max}\;\text{[GeV]}$
+col 6: number, head="Energy kind"
+col 7: number, head=$F_\text{max}\;\text{[erg cm^{-2} s^{-1}]}$
+col 9: number, head=$z_d\,_\text{min}$
+col 10: number, head=$z_d\,_\text{max}$
+col 11: string, head="Type"
+col 12: string, head="Detection"
+col 13: inspire, head="Reference"
 ~~~
 
 ## Column definitions and notes
