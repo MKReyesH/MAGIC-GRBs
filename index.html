@@ -51,6 +51,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/bootstrap/bootstrap-7ef7b8b0ff0872c33f8067978ae067dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-aed60f1b90db332e11d368deff4cf774.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-7ef7b8b0ff0872c33f8067978ae067dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/scientificwiki-shared-utils-1.0.0/shared-utils.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -174,6 +175,190 @@ ul.task-list li input[type="checkbox"] {
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278'/%3E%3Cpath d='M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278'/%3E%3Cpath d='M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.73 1.73 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.73 1.73 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.73 1.73 0 0 0 1.097-1.097zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z'/%3E%3C/svg%3E");
 }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/tabulator-tables@5.5.2/dist/css/tabulator.min.css">
+<style>
+.tabulator-container-wrap {
+  margin: 1.5rem auto;
+  justify-self: center;
+  font-size: 0.9em;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.tabulator {
+  border: 1px solid var(--bs-border-color);
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color) !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+.tabulator .tabulator-header {
+  background-color: var(--bs-tertiary-bg) !important;
+  border-bottom: 1px solid var(--bs-border-color) !important;
+  color: var(--bs-body-color) !important;
+}
+.tabulator .tabulator-header .tabulator-col {
+  background-color: transparent !important;
+  border-right-color: var(--bs-border-color) !important;
+  color: var(--bs-body-color) !important;
+  overflow: visible !important;
+}
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable:hover {
+  background-color: var(--bs-secondary-bg) !important;
+}
+.tabulator .tabulator-header .tabulator-col .tabulator-col-sorter .tabulator-arrow {
+  border-bottom-color: var(--bs-secondary-color);
+}
+.tabulator .tabulator-header .tabulator-col[aria-sort="ascending"] .tabulator-col-sorter .tabulator-arrow {
+  border-bottom-color: var(--bs-body-color);
+}
+.tabulator .tabulator-header .tabulator-col[aria-sort="descending"] .tabulator-col-sorter .tabulator-arrow {
+  border-top-color: var(--bs-body-color);
+}
+.tabulator-col-content {
+  overflow: visible !important;
+}
+.tabulator-header .tabulator-col-title-holder {
+  align-items: flex-start !important;
+}
+.tabulator-header .tabulator-col-sorter {
+  align-self: flex-start !important;
+  margin-top: 2px !important;
+}
+.tabulator-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tabulator-header-filter {
+  margin-top: 4px !important;
+}
+
+.tabulator .tabulator-tableholder {
+  height: auto !important;
+  min-height: 0 !important;
+}
+.tabulator .tabulator-tableholder .tabulator-table {
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color) !important;
+}
+.tabulator-row {
+  background-color: var(--bs-body-bg) !important;
+  border-bottom-color: var(--bs-border-color) !important;
+  color: var(--bs-body-color) !important;
+}
+.tabulator-row.tabulator-row-even {
+  background-color: var(--bs-tertiary-bg) !important;
+}
+.tabulator-row.tabulator-selectable:hover {
+  background-color: var(--bs-secondary-bg) !important;
+}
+.tabulator-row .tabulator-cell {
+  border-right-color: var(--bs-border-color) !important;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.tabulator-cell > [data-citation-cell] {
+  white-space: normal;
+}
+
+.tabulator-footer {
+  background-color: var(--bs-tertiary-bg) !important;
+  border-top: 1px solid var(--bs-border-color) !important;
+  color: var(--bs-body-color) !important;
+}
+.tabulator .tabulator-footer .tabulator-paginator {
+  color: var(--bs-body-color) !important;
+}
+.tabulator .tabulator-footer .tabulator-page,
+.tabulator .tabulator-footer .tabulator-page-size {
+  background-color: var(--bs-body-bg) !important;
+  border: 1px solid var(--bs-border-color) !important;
+  color: var(--bs-body-color) !important;
+}
+.tabulator .tabulator-footer .tabulator-page.active {
+  background-color: var(--wiki-accent-surface) !important;
+  border-color: var(--bs-link-color) !important;
+}
+.tabulator .tabulator-footer .tabulator-page:not(.disabled, .active):hover {
+  background-color: var(--bs-secondary-bg) !important;
+  color: var(--bs-body-color) !important;
+}
+
+.tabulator mjx-container {
+  margin: 0 !important;
+}
+
+.tabulator-unified-select {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  font-size: 0.75rem !important;
+  padding: 0.2rem 1.6rem 0.2rem 0.4rem !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+}
+
+.dynamic-table-refs {
+  margin-top: 1.5rem;
+}
+
+.dynamic-table-refs > .csl-bib-body {
+  font-size: 0.9em;
+  opacity: 0.9;
+  overflow-wrap: break-word;
+}
+
+.tabulator:has([data-citation-cell]) {
+  transform: none;
+}
+
+.tabulator .dynamic-table-source-preview {
+  font: inherit;
+  text-align: inherit;
+  white-space: inherit;
+}
+
+.tippy-content:has(> .dynamic-table-source-card) {
+  padding: 0;
+}
+
+.dynamic-table-source-card {
+  overflow: hidden;
+  border-radius: inherit;
+  overflow-wrap: anywhere;
+}
+
+.dynamic-table-source-card figure {
+  margin: 0;
+}
+
+.dynamic-table-source-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dynamic-table-source-card figcaption {
+  padding: 0.25rem 0.75rem 0;
+  font-size: 0.75em;
+}
+
+.dynamic-table-source-details {
+  padding: 0.5rem 0.75rem;
+}
+
+.dynamic-table-source-names {
+  max-height: 4.5em;
+  overflow-y: auto;
+}
+
 </style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -453,559 +638,14 @@ window.Quarto = {
 <section id="data-downloads" class="level2">
 <h2 class="anchored" data-anchor-id="data-downloads">Data downloads</h2>
 <ul>
-<li><a href="table.dat">ASCII data (tab-separated .dat)</a> — open the file and use GitHub’s download/raw control to save it.</li>
-<li><a href="table_GRBs.tex">Original LaTeX table</a></li>
-<li><a href="references.bib">BibTeX references</a></li>
+<li><a href="data/table.dat">ASCII data (tab-separated .dat)</a> — open the file and use GitHub’s download/raw control to save it.</li>
+<li><a href="data/table_GRBs.tex">Original LaTeX table</a></li>
+<li><a href="bib/references.bib">BibTeX references</a></li>
 </ul>
 </section>
 <section id="observational-results" class="level2">
 <h2 class="anchored" data-anchor-id="observational-results">Observational results</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>GRB</th>
-<th style="text-align: right;">z</th>
-<th style="text-align: right;">Delay (s)</th>
-<th style="text-align: right;">Obs. time (s)</th>
-<th style="text-align: right;">Energy range (GeV)</th>
-<th style="text-align: right;">Fmax (erg cm⁻² s⁻¹)</th>
-<th style="text-align: right;">Zenith angle (deg)</th>
-<th>Type</th>
-<th>Detection</th>
-<th>Reference</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>050713A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">2220</td>
-<td style="text-align: right;">175-225</td>
-<td style="text-align: right;">0.83e-9</td>
-<td style="text-align: right;">47-52</td>
-<td>Long</td>
-<td>UL</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2006ApJ...641L...9A">1</a></td>
-</tr>
-<tr class="even">
-<td>080430</td>
-<td style="text-align: right;">0.758</td>
-<td style="text-align: right;">4753</td>
-<td style="text-align: right;">6258</td>
-<td style="text-align: right;">80-125</td>
-<td style="text-align: right;">5.5e-11</td>
-<td style="text-align: right;">23-35</td>
-<td>Long</td>
-<td>UL</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2010A&amp;A...517A...5A">2</a></td>
-</tr>
-<tr class="odd">
-<td>090102</td>
-<td style="text-align: right;">1.547</td>
-<td style="text-align: right;">255</td>
-<td style="text-align: right;">5919</td>
-<td style="text-align: right;">25-1000</td>
-<td style="text-align: right;">3.1e-10</td>
-<td style="text-align: right;">5-25</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2014MNRAS.437.3103A">3</a>, <a href="https://ui.adsabs.harvard.edu/abs/2009arXiv0907.0996G">4</a></td>
-</tr>
-<tr class="even">
-<td>130502A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">11193</td>
-<td style="text-align: right;">1775</td>
-<td style="text-align: right;">160-1020</td>
-<td style="text-align: right;">11.87e-12</td>
-<td style="text-align: right;">33.9-40.1</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>130504A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">455</td>
-<td style="text-align: right;">10481</td>
-<td style="text-align: right;">220-1020</td>
-<td style="text-align: right;">2.98e-12</td>
-<td style="text-align: right;">44.7-56.5</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>130606A</td>
-<td style="text-align: right;">5.913</td>
-<td style="text-align: right;">649</td>
-<td style="text-align: right;">10704</td>
-<td style="text-align: right;">120-1020</td>
-<td style="text-align: right;">2.78e-12</td>
-<td style="text-align: right;">1.7-46.1</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>130612A</td>
-<td style="text-align: right;">2.006</td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">3822</td>
-<td style="text-align: right;">160-1020</td>
-<td style="text-align: right;">5.71e-12</td>
-<td style="text-align: right;">38.0-53.0</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>130701A</td>
-<td style="text-align: right;">1.155</td>
-<td style="text-align: right;">49</td>
-<td style="text-align: right;">1935</td>
-<td style="text-align: right;">100-696</td>
-<td style="text-align: right;">1.76e-10</td>
-<td style="text-align: right;">15.9-22.6</td>
-<td>Long</td>
-<td>UL</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>130903A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">11412</td>
-<td style="text-align: right;">2560</td>
-<td style="text-align: right;">410-1020</td>
-<td style="text-align: right;">12.01e-12</td>
-<td style="text-align: right;">51.9-62.8</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>131030A</td>
-<td style="text-align: right;">1.295</td>
-<td style="text-align: right;">26</td>
-<td style="text-align: right;">5795</td>
-<td style="text-align: right;">120-654</td>
-<td style="text-align: right;">1.64e-10</td>
-<td style="text-align: right;">33.7-39.7</td>
-<td>Long</td>
-<td>UL</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>140430A</td>
-<td style="text-align: right;">1.6</td>
-<td style="text-align: right;">1110</td>
-<td style="text-align: right;">1859</td>
-<td style="text-align: right;">220-1020</td>
-<td style="text-align: right;">7.89e-12</td>
-<td style="text-align: right;">45.6-73.3</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>140709A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">7712</td>
-<td style="text-align: right;">5834</td>
-<td style="text-align: right;">120-1020</td>
-<td style="text-align: right;">3.79e-12</td>
-<td style="text-align: right;">24.6-37.0</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>140930B</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">5303</td>
-<td style="text-align: right;">7839</td>
-<td style="text-align: right;">220-1020</td>
-<td style="text-align: right;">4.32e-12</td>
-<td style="text-align: right;">18.8-51.4</td>
-<td>Short</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>141026A</td>
-<td style="text-align: right;">3.35</td>
-<td style="text-align: right;">96</td>
-<td style="text-align: right;">6482</td>
-<td style="text-align: right;">160-1020</td>
-<td style="text-align: right;">3.04e-12</td>
-<td style="text-align: right;">16.3-54.1</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>141220A</td>
-<td style="text-align: right;">1.32</td>
-<td style="text-align: right;">55</td>
-<td style="text-align: right;">2386</td>
-<td style="text-align: right;">75-647</td>
-<td style="text-align: right;">1.92e-10</td>
-<td style="text-align: right;">18.9-24.0</td>
-<td>Long</td>
-<td>UL</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>150213A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">80</td>
-<td style="text-align: right;">3727</td>
-<td style="text-align: right;">300-1020</td>
-<td style="text-align: right;">7.80e-12</td>
-<td style="text-align: right;">48.2-60.6</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>150428A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">91</td>
-<td style="text-align: right;">3503</td>
-<td style="text-align: right;">220-1020</td>
-<td style="text-align: right;">4.55e-12</td>
-<td style="text-align: right;">27.0-57.7</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>150428B</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">60</td>
-<td style="text-align: right;">7467</td>
-<td style="text-align: right;">160-1020</td>
-<td style="text-align: right;">3.84e-12</td>
-<td style="text-align: right;">27.0-57.7</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>150819A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">4903</td>
-<td style="text-align: right;">5103</td>
-<td style="text-align: right;">220-1020</td>
-<td style="text-align: right;">7.38e-12</td>
-<td style="text-align: right;">37.4-54.4</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>151118A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: right;">10689</td>
-<td style="text-align: right;">220-1020</td>
-<td style="text-align: right;">3.42e-12</td>
-<td style="text-align: right;">42.8-57.4</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>151215A</td>
-<td style="text-align: right;">2.59</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">10403</td>
-<td style="text-align: right;">120-1020</td>
-<td style="text-align: right;">3.58e-12</td>
-<td style="text-align: right;">15.8-58.0</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>160119A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">662</td>
-<td style="text-align: right;">5858</td>
-<td style="text-align: right;">160-1020</td>
-<td style="text-align: right;">5.20e-12</td>
-<td style="text-align: right;">13.2-58.7</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>160310A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">72439</td>
-<td style="text-align: right;">3495</td>
-<td style="text-align: right;">120-1020</td>
-<td style="text-align: right;">5.78e-12</td>
-<td style="text-align: right;">35.5-40.9</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>160313A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">107</td>
-<td style="text-align: right;">11622</td>
-<td style="text-align: right;">160-1020</td>
-<td style="text-align: right;">4.38e-12</td>
-<td style="text-align: right;">30.3-53.3</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>160504A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">5153</td>
-<td style="text-align: right;">8665</td>
-<td style="text-align: right;">120-1020</td>
-<td style="text-align: right;">3.50e-12</td>
-<td style="text-align: right;">26.9-33.7</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>160509A</td>
-<td style="text-align: right;">1.17</td>
-<td style="text-align: right;">217323</td>
-<td style="text-align: right;">10647</td>
-<td style="text-align: right;">300-1020</td>
-<td style="text-align: right;">3.65e-12</td>
-<td style="text-align: right;">49.2-72.2</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>160623A</td>
-<td style="text-align: right;">0.367</td>
-<td style="text-align: right;">75897</td>
-<td style="text-align: right;">8388</td>
-<td style="text-align: right;">140-1097</td>
-<td style="text-align: right;">0.14e-10</td>
-<td style="text-align: right;">27.0-54.7</td>
-<td>Long</td>
-<td>UL</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>160625B</td>
-<td style="text-align: right;">1.406</td>
-<td style="text-align: right;">2774</td>
-<td style="text-align: right;">8100</td>
-<td style="text-align: right;">110-652</td>
-<td style="text-align: right;">1.54e-10</td>
-<td style="text-align: right;">21.8-54.9</td>
-<td>Long</td>
-<td>UL</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>160821B</td>
-<td style="text-align: right;">0.162</td>
-<td style="text-align: right;">24</td>
-<td style="text-align: right;">14400</td>
-<td style="text-align: right;">500-5000</td>
-<td style="text-align: right;">1.11e-11</td>
-<td style="text-align: right;">33.4-55</td>
-<td>Short</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2021ApJ...908...90A">6</a></td>
-</tr>
-<tr class="even">
-<td>160927A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">7091</td>
-<td style="text-align: right;">6773</td>
-<td style="text-align: right;">160-1020</td>
-<td style="text-align: right;">4.79e-12</td>
-<td style="text-align: right;">32.0-58.8</td>
-<td>Short</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>161229A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">7326</td>
-<td style="text-align: right;">4207</td>
-<td style="text-align: right;">90-1020</td>
-<td style="text-align: right;">5.35e-12</td>
-<td style="text-align: right;">22.0-26.1</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>170728B</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">39</td>
-<td style="text-align: right;">5830</td>
-<td style="text-align: right;">160-1020</td>
-<td style="text-align: right;">4.51e-12</td>
-<td style="text-align: right;">41.8-52.7</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>170921B</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">2753</td>
-<td style="text-align: right;">2303</td>
-<td style="text-align: right;">300-1020</td>
-<td style="text-align: right;">7.14e-12</td>
-<td style="text-align: right;">48.4-60.6</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>171020A</td>
-<td style="text-align: right;">1.87</td>
-<td style="text-align: right;">88</td>
-<td style="text-align: right;">942</td>
-<td style="text-align: right;">110-523</td>
-<td style="text-align: right;">5.36e-10</td>
-<td style="text-align: right;">13.5-34.9</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>171210A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">31436</td>
-<td style="text-align: right;">8102</td>
-<td style="text-align: right;">160-1020</td>
-<td style="text-align: right;">4.21e-12</td>
-<td style="text-align: right;">30.9-61.9</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>180512A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">85</td>
-<td style="text-align: right;">13807</td>
-<td style="text-align: right;">90-1020</td>
-<td style="text-align: right;">2.37e-12</td>
-<td style="text-align: right;">7.6-38.4</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>180715A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">12019</td>
-<td style="text-align: right;">3498</td>
-<td style="text-align: right;">120-1020</td>
-<td style="text-align: right;">5.35e-12</td>
-<td style="text-align: right;">27.9-34.5</td>
-<td>Short</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>180720C</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">107</td>
-<td style="text-align: right;">2102</td>
-<td style="text-align: right;">750-1020</td>
-<td style="text-align: right;">13.16e-12</td>
-<td style="text-align: right;">55.3-55.4</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>180904A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">95</td>
-<td style="text-align: right;">13834</td>
-<td style="text-align: right;">120-1020</td>
-<td style="text-align: right;">2.83e-12</td>
-<td style="text-align: right;">23.7-60.2</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="even">
-<td>181225A</td>
-<td style="text-align: right;">Unknown</td>
-<td style="text-align: right;">115916</td>
-<td style="text-align: right;">5235</td>
-<td style="text-align: right;">300-1020</td>
-<td style="text-align: right;">5.84e-12</td>
-<td style="text-align: right;">46.7-62.6</td>
-<td>Long</td>
-<td>ULs</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>190114C</td>
-<td style="text-align: right;">0.425</td>
-<td style="text-align: right;">58</td>
-<td style="text-align: right;">15855</td>
-<td style="text-align: right;">0.3-1000</td>
-<td style="text-align: right;">5e-8</td>
-<td style="text-align: right;">55.6-80</td>
-<td>Long</td>
-<td>Detected</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2019Natur.575..455M">7</a></td>
-</tr>
-<tr class="even">
-<td>190829A</td>
-<td style="text-align: right;">0.078</td>
-<td style="text-align: right;">109624</td>
-<td style="text-align: right;">*</td>
-<td style="text-align: right;">*</td>
-<td style="text-align: right;">*</td>
-<td style="text-align: right;">37.7-59.6</td>
-<td>Long</td>
-<td>hint of detection</td>
-<td><a href="#references">8 (submitted)</a>, <a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">5</a></td>
-</tr>
-<tr class="odd">
-<td>201015A</td>
-<td style="text-align: right;">0.42</td>
-<td style="text-align: right;">33</td>
-<td style="text-align: right;">14400</td>
-<td style="text-align: right;">&gt;140</td>
-<td style="text-align: right;">*</td>
-<td style="text-align: right;">24-48</td>
-<td>Long</td>
-<td>hint of detection</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2022icrc.confE.797S">9</a>, <a href="#references">8 (submitted)</a></td>
-</tr>
-<tr class="even">
-<td>201216C</td>
-<td style="text-align: right;">1.1</td>
-<td style="text-align: right;">56</td>
-<td style="text-align: right;">144</td>
-<td style="text-align: right;">70-200</td>
-<td style="text-align: right;">9.83e-10</td>
-<td style="text-align: right;">17-46.3</td>
-<td>Long</td>
-<td>Detected</td>
-<td><a href="https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.5856A">10</a></td>
-</tr>
-</tbody>
-</table>
+<div class="tabulator-container-wrap" data-headers="[&quot;# MAGIC GRB observational results (2005-2026)&quot;]" data-rows="[{&quot;col_0&quot;:&quot;# Units: seconds&quot;,&quot;col_1&quot;:&quot;GeV&quot;,&quot;col_2&quot;:&quot;erg cm^-2 s^-1&quot;,&quot;col_3&quot;:&quot;degrees. NA = unavailable.&quot;,&quot;id&quot;:0},{&quot;col_0&quot;:&quot;# energy_kind: range&quot;,&quot;col_1&quot;:&quot;gt (strict lower threshold)&quot;,&quot;col_2&quot;:&quot;pending.&quot;,&quot;id&quot;:1},{&quot;col_0&quot;:&quot;# Pending source values: GRB 190829A observation time&quot;,&quot;col_1&quot;:&quot;energy&quot;,&quot;col_2&quot;:&quot;flux; GRB 201015A flux.&quot;,&quot;id&quot;:2},{&quot;col_0&quot;:&quot;# Reference IDs match references.bib; multiple IDs separated by semicolons.&quot;,&quot;id&quot;:3},{&quot;col_0&quot;:&quot;GRB&quot;,&quot;col_1&quot;:&quot;z&quot;,&quot;col_10&quot;:&quot;type&quot;,&quot;col_11&quot;:&quot;detection&quot;,&quot;col_12&quot;:&quot;reference_ids&quot;,&quot;col_2&quot;:&quot;T_delay_s&quot;,&quot;col_3&quot;:&quot;obs_time_s&quot;,&quot;col_4&quot;:&quot;E_min_GeV&quot;,&quot;col_5&quot;:&quot;E_max_GeV&quot;,&quot;col_6&quot;:&quot;energy_kind&quot;,&quot;col_7&quot;:&quot;F_max_erg_cm-2_s-1&quot;,&quot;col_8&quot;:&quot;Zd_min_deg&quot;,&quot;col_9&quot;:&quot;Zd_max_deg&quot;,&quot;id&quot;:4},{&quot;col_0&quot;:&quot;050713A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;UL&quot;,&quot;col_12&quot;:&quot;2006ApJ...641L...9A&quot;,&quot;col_2&quot;:&quot;40&quot;,&quot;col_3&quot;:&quot;2220&quot;,&quot;col_4&quot;:&quot;175&quot;,&quot;col_5&quot;:&quot;225&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;0.83e-9&quot;,&quot;col_8&quot;:&quot;47&quot;,&quot;col_9&quot;:&quot;52&quot;,&quot;id&quot;:5},{&quot;col_0&quot;:&quot;080430&quot;,&quot;col_1&quot;:&quot;0.758&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;UL&quot;,&quot;col_12&quot;:&quot;2010AeA...517A...5A&quot;,&quot;col_2&quot;:&quot;4753&quot;,&quot;col_3&quot;:&quot;6258&quot;,&quot;col_4&quot;:&quot;80&quot;,&quot;col_5&quot;:&quot;125&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;5.5e-11&quot;,&quot;col_8&quot;:&quot;23&quot;,&quot;col_9&quot;:&quot;35&quot;,&quot;id&quot;:6},{&quot;col_0&quot;:&quot;090102&quot;,&quot;col_1&quot;:&quot;1.547&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2014MNRAS.437.3103A;2009arXiv0907.0996G&quot;,&quot;col_2&quot;:&quot;255&quot;,&quot;col_3&quot;:&quot;5919&quot;,&quot;col_4&quot;:&quot;25&quot;,&quot;col_5&quot;:&quot;1000&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;3.1e-10&quot;,&quot;col_8&quot;:&quot;5&quot;,&quot;col_9&quot;:&quot;25&quot;,&quot;id&quot;:7},{&quot;col_0&quot;:&quot;130502A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;11193&quot;,&quot;col_3&quot;:&quot;1775&quot;,&quot;col_4&quot;:&quot;160&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;11.87e-12&quot;,&quot;col_8&quot;:&quot;33.9&quot;,&quot;col_9&quot;:&quot;40.1&quot;,&quot;id&quot;:8},{&quot;col_0&quot;:&quot;130504A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;455&quot;,&quot;col_3&quot;:&quot;10481&quot;,&quot;col_4&quot;:&quot;220&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;2.98e-12&quot;,&quot;col_8&quot;:&quot;44.7&quot;,&quot;col_9&quot;:&quot;56.5&quot;,&quot;id&quot;:9},{&quot;col_0&quot;:&quot;130606A&quot;,&quot;col_1&quot;:&quot;5.913&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;649&quot;,&quot;col_3&quot;:&quot;10704&quot;,&quot;col_4&quot;:&quot;120&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;2.78e-12&quot;,&quot;col_8&quot;:&quot;1.7&quot;,&quot;col_9&quot;:&quot;46.1&quot;,&quot;id&quot;:10},{&quot;col_0&quot;:&quot;130612A&quot;,&quot;col_1&quot;:&quot;2.006&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;46&quot;,&quot;col_3&quot;:&quot;3822&quot;,&quot;col_4&quot;:&quot;160&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;5.71e-12&quot;,&quot;col_8&quot;:&quot;38.0&quot;,&quot;col_9&quot;:&quot;53.0&quot;,&quot;id&quot;:11},{&quot;col_0&quot;:&quot;130701A&quot;,&quot;col_1&quot;:&quot;1.155&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;UL&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;49&quot;,&quot;col_3&quot;:&quot;1935&quot;,&quot;col_4&quot;:&quot;100&quot;,&quot;col_5&quot;:&quot;696&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;1.76e-10&quot;,&quot;col_8&quot;:&quot;15.9&quot;,&quot;col_9&quot;:&quot;22.6&quot;,&quot;id&quot;:12},{&quot;col_0&quot;:&quot;130903A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;11412&quot;,&quot;col_3&quot;:&quot;2560&quot;,&quot;col_4&quot;:&quot;410&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;12.01e-12&quot;,&quot;col_8&quot;:&quot;51.9&quot;,&quot;col_9&quot;:&quot;62.8&quot;,&quot;id&quot;:13},{&quot;col_0&quot;:&quot;131030A&quot;,&quot;col_1&quot;:&quot;1.295&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;UL&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;26&quot;,&quot;col_3&quot;:&quot;5795&quot;,&quot;col_4&quot;:&quot;120&quot;,&quot;col_5&quot;:&quot;654&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;1.64e-10&quot;,&quot;col_8&quot;:&quot;33.7&quot;,&quot;col_9&quot;:&quot;39.7&quot;,&quot;id&quot;:14},{&quot;col_0&quot;:&quot;140430A&quot;,&quot;col_1&quot;:&quot;1.6&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;1110&quot;,&quot;col_3&quot;:&quot;1859&quot;,&quot;col_4&quot;:&quot;220&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;7.89e-12&quot;,&quot;col_8&quot;:&quot;45.6&quot;,&quot;col_9&quot;:&quot;73.3&quot;,&quot;id&quot;:15},{&quot;col_0&quot;:&quot;140709A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;7712&quot;,&quot;col_3&quot;:&quot;5834&quot;,&quot;col_4&quot;:&quot;120&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;3.79e-12&quot;,&quot;col_8&quot;:&quot;24.6&quot;,&quot;col_9&quot;:&quot;37.0&quot;,&quot;id&quot;:16},{&quot;col_0&quot;:&quot;140930B&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Short&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;5303&quot;,&quot;col_3&quot;:&quot;7839&quot;,&quot;col_4&quot;:&quot;220&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;4.32e-12&quot;,&quot;col_8&quot;:&quot;18.8&quot;,&quot;col_9&quot;:&quot;51.4&quot;,&quot;id&quot;:17},{&quot;col_0&quot;:&quot;141026A&quot;,&quot;col_1&quot;:&quot;3.35&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;96&quot;,&quot;col_3&quot;:&quot;6482&quot;,&quot;col_4&quot;:&quot;160&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;3.04e-12&quot;,&quot;col_8&quot;:&quot;16.3&quot;,&quot;col_9&quot;:&quot;54.1&quot;,&quot;id&quot;:18},{&quot;col_0&quot;:&quot;141220A&quot;,&quot;col_1&quot;:&quot;1.32&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;UL&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;55&quot;,&quot;col_3&quot;:&quot;2386&quot;,&quot;col_4&quot;:&quot;75&quot;,&quot;col_5&quot;:&quot;647&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;1.92e-10&quot;,&quot;col_8&quot;:&quot;18.9&quot;,&quot;col_9&quot;:&quot;24.0&quot;,&quot;id&quot;:19},{&quot;col_0&quot;:&quot;150213A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;80&quot;,&quot;col_3&quot;:&quot;3727&quot;,&quot;col_4&quot;:&quot;300&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;7.80e-12&quot;,&quot;col_8&quot;:&quot;48.2&quot;,&quot;col_9&quot;:&quot;60.6&quot;,&quot;id&quot;:20},{&quot;col_0&quot;:&quot;150428A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;91&quot;,&quot;col_3&quot;:&quot;3503&quot;,&quot;col_4&quot;:&quot;220&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;4.55e-12&quot;,&quot;col_8&quot;:&quot;27.0&quot;,&quot;col_9&quot;:&quot;57.7&quot;,&quot;id&quot;:21},{&quot;col_0&quot;:&quot;150428B&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;60&quot;,&quot;col_3&quot;:&quot;7467&quot;,&quot;col_4&quot;:&quot;160&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;3.84e-12&quot;,&quot;col_8&quot;:&quot;27.0&quot;,&quot;col_9&quot;:&quot;57.7&quot;,&quot;id&quot;:22},{&quot;col_0&quot;:&quot;150819A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;4903&quot;,&quot;col_3&quot;:&quot;5103&quot;,&quot;col_4&quot;:&quot;220&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;7.38e-12&quot;,&quot;col_8&quot;:&quot;37.4&quot;,&quot;col_9&quot;:&quot;54.4&quot;,&quot;id&quot;:23},{&quot;col_0&quot;:&quot;151118A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;44&quot;,&quot;col_3&quot;:&quot;10689&quot;,&quot;col_4&quot;:&quot;220&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;3.42e-12&quot;,&quot;col_8&quot;:&quot;42.8&quot;,&quot;col_9&quot;:&quot;57.4&quot;,&quot;id&quot;:24},{&quot;col_0&quot;:&quot;151215A&quot;,&quot;col_1&quot;:&quot;2.59&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;30&quot;,&quot;col_3&quot;:&quot;10403&quot;,&quot;col_4&quot;:&quot;120&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;3.58e-12&quot;,&quot;col_8&quot;:&quot;15.8&quot;,&quot;col_9&quot;:&quot;58.0&quot;,&quot;id&quot;:25},{&quot;col_0&quot;:&quot;160119A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;662&quot;,&quot;col_3&quot;:&quot;5858&quot;,&quot;col_4&quot;:&quot;160&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;5.20e-12&quot;,&quot;col_8&quot;:&quot;13.2&quot;,&quot;col_9&quot;:&quot;58.7&quot;,&quot;id&quot;:26},{&quot;col_0&quot;:&quot;160310A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;72439&quot;,&quot;col_3&quot;:&quot;3495&quot;,&quot;col_4&quot;:&quot;120&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;5.78e-12&quot;,&quot;col_8&quot;:&quot;35.5&quot;,&quot;col_9&quot;:&quot;40.9&quot;,&quot;id&quot;:27},{&quot;col_0&quot;:&quot;160313A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;107&quot;,&quot;col_3&quot;:&quot;11622&quot;,&quot;col_4&quot;:&quot;160&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;4.38e-12&quot;,&quot;col_8&quot;:&quot;30.3&quot;,&quot;col_9&quot;:&quot;53.3&quot;,&quot;id&quot;:28},{&quot;col_0&quot;:&quot;160504A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;5153&quot;,&quot;col_3&quot;:&quot;8665&quot;,&quot;col_4&quot;:&quot;120&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;3.50e-12&quot;,&quot;col_8&quot;:&quot;26.9&quot;,&quot;col_9&quot;:&quot;33.7&quot;,&quot;id&quot;:29},{&quot;col_0&quot;:&quot;160509A&quot;,&quot;col_1&quot;:&quot;1.17&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;217323&quot;,&quot;col_3&quot;:&quot;10647&quot;,&quot;col_4&quot;:&quot;300&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;3.65e-12&quot;,&quot;col_8&quot;:&quot;49.2&quot;,&quot;col_9&quot;:&quot;72.2&quot;,&quot;id&quot;:30},{&quot;col_0&quot;:&quot;160623A&quot;,&quot;col_1&quot;:&quot;0.367&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;UL&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;75897&quot;,&quot;col_3&quot;:&quot;8388&quot;,&quot;col_4&quot;:&quot;140&quot;,&quot;col_5&quot;:&quot;1097&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;0.14e-10&quot;,&quot;col_8&quot;:&quot;27.0&quot;,&quot;col_9&quot;:&quot;54.7&quot;,&quot;id&quot;:31},{&quot;col_0&quot;:&quot;160625B&quot;,&quot;col_1&quot;:&quot;1.406&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;UL&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;2774&quot;,&quot;col_3&quot;:&quot;8100&quot;,&quot;col_4&quot;:&quot;110&quot;,&quot;col_5&quot;:&quot;652&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;1.54e-10&quot;,&quot;col_8&quot;:&quot;21.8&quot;,&quot;col_9&quot;:&quot;54.9&quot;,&quot;id&quot;:32},{&quot;col_0&quot;:&quot;160821B&quot;,&quot;col_1&quot;:&quot;0.162&quot;,&quot;col_10&quot;:&quot;Short&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2021ApJ...908...90A&quot;,&quot;col_2&quot;:&quot;24&quot;,&quot;col_3&quot;:&quot;14400&quot;,&quot;col_4&quot;:&quot;500&quot;,&quot;col_5&quot;:&quot;5000&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;1.11e-11&quot;,&quot;col_8&quot;:&quot;33.4&quot;,&quot;col_9&quot;:&quot;55&quot;,&quot;id&quot;:33},{&quot;col_0&quot;:&quot;160927A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Short&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;7091&quot;,&quot;col_3&quot;:&quot;6773&quot;,&quot;col_4&quot;:&quot;160&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;4.79e-12&quot;,&quot;col_8&quot;:&quot;32.0&quot;,&quot;col_9&quot;:&quot;58.8&quot;,&quot;id&quot;:34},{&quot;col_0&quot;:&quot;161229A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;7326&quot;,&quot;col_3&quot;:&quot;4207&quot;,&quot;col_4&quot;:&quot;90&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;5.35e-12&quot;,&quot;col_8&quot;:&quot;22.0&quot;,&quot;col_9&quot;:&quot;26.1&quot;,&quot;id&quot;:35},{&quot;col_0&quot;:&quot;170728B&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;39&quot;,&quot;col_3&quot;:&quot;5830&quot;,&quot;col_4&quot;:&quot;160&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;4.51e-12&quot;,&quot;col_8&quot;:&quot;41.8&quot;,&quot;col_9&quot;:&quot;52.7&quot;,&quot;id&quot;:36},{&quot;col_0&quot;:&quot;170921B&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;2753&quot;,&quot;col_3&quot;:&quot;2303&quot;,&quot;col_4&quot;:&quot;300&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;7.14e-12&quot;,&quot;col_8&quot;:&quot;48.4&quot;,&quot;col_9&quot;:&quot;60.6&quot;,&quot;id&quot;:37},{&quot;col_0&quot;:&quot;171020A&quot;,&quot;col_1&quot;:&quot;1.87&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;88&quot;,&quot;col_3&quot;:&quot;942&quot;,&quot;col_4&quot;:&quot;110&quot;,&quot;col_5&quot;:&quot;523&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;5.36e-10&quot;,&quot;col_8&quot;:&quot;13.5&quot;,&quot;col_9&quot;:&quot;34.9&quot;,&quot;id&quot;:38},{&quot;col_0&quot;:&quot;171210A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;31436&quot;,&quot;col_3&quot;:&quot;8102&quot;,&quot;col_4&quot;:&quot;160&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;4.21e-12&quot;,&quot;col_8&quot;:&quot;30.9&quot;,&quot;col_9&quot;:&quot;61.9&quot;,&quot;id&quot;:39},{&quot;col_0&quot;:&quot;180512A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;85&quot;,&quot;col_3&quot;:&quot;13807&quot;,&quot;col_4&quot;:&quot;90&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;2.37e-12&quot;,&quot;col_8&quot;:&quot;7.6&quot;,&quot;col_9&quot;:&quot;38.4&quot;,&quot;id&quot;:40},{&quot;col_0&quot;:&quot;180715A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Short&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;12019&quot;,&quot;col_3&quot;:&quot;3498&quot;,&quot;col_4&quot;:&quot;120&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;5.35e-12&quot;,&quot;col_8&quot;:&quot;27.9&quot;,&quot;col_9&quot;:&quot;34.5&quot;,&quot;id&quot;:41},{&quot;col_0&quot;:&quot;180720C&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;107&quot;,&quot;col_3&quot;:&quot;2102&quot;,&quot;col_4&quot;:&quot;750&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;13.16e-12&quot;,&quot;col_8&quot;:&quot;55.3&quot;,&quot;col_9&quot;:&quot;55.4&quot;,&quot;id&quot;:42},{&quot;col_0&quot;:&quot;180904A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;95&quot;,&quot;col_3&quot;:&quot;13834&quot;,&quot;col_4&quot;:&quot;120&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;2.83e-12&quot;,&quot;col_8&quot;:&quot;23.7&quot;,&quot;col_9&quot;:&quot;60.2&quot;,&quot;id&quot;:43},{&quot;col_0&quot;:&quot;181225A&quot;,&quot;col_1&quot;:&quot;NA&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;ULs&quot;,&quot;col_12&quot;:&quot;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;115916&quot;,&quot;col_3&quot;:&quot;5235&quot;,&quot;col_4&quot;:&quot;300&quot;,&quot;col_5&quot;:&quot;1020&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;5.84e-12&quot;,&quot;col_8&quot;:&quot;46.7&quot;,&quot;col_9&quot;:&quot;62.6&quot;,&quot;id&quot;:44},{&quot;col_0&quot;:&quot;190114C&quot;,&quot;col_1&quot;:&quot;0.425&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;Detected&quot;,&quot;col_12&quot;:&quot;2019Natur.575..455M&quot;,&quot;col_2&quot;:&quot;58&quot;,&quot;col_3&quot;:&quot;15855&quot;,&quot;col_4&quot;:&quot;0.3&quot;,&quot;col_5&quot;:&quot;1000&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;5e-8&quot;,&quot;col_8&quot;:&quot;55.6&quot;,&quot;col_9&quot;:&quot;80&quot;,&quot;id&quot;:45},{&quot;col_0&quot;:&quot;190829A&quot;,&quot;col_1&quot;:&quot;0.078&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;hint_of_detection&quot;,&quot;col_12&quot;:&quot;YusukeSuda2026;2025AeA...700A..96A&quot;,&quot;col_2&quot;:&quot;109624&quot;,&quot;col_3&quot;:&quot;NA&quot;,&quot;col_4&quot;:&quot;NA&quot;,&quot;col_5&quot;:&quot;NA&quot;,&quot;col_6&quot;:&quot;pending&quot;,&quot;col_7&quot;:&quot;NA&quot;,&quot;col_8&quot;:&quot;37.7&quot;,&quot;col_9&quot;:&quot;59.6&quot;,&quot;id&quot;:46},{&quot;col_0&quot;:&quot;201015A&quot;,&quot;col_1&quot;:&quot;0.42&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;hint_of_detection&quot;,&quot;col_12&quot;:&quot;2022icrc.confE.797S;YusukeSuda2026&quot;,&quot;col_2&quot;:&quot;33&quot;,&quot;col_3&quot;:&quot;14400&quot;,&quot;col_4&quot;:&quot;140&quot;,&quot;col_5&quot;:&quot;NA&quot;,&quot;col_6&quot;:&quot;gt&quot;,&quot;col_7&quot;:&quot;NA&quot;,&quot;col_8&quot;:&quot;24&quot;,&quot;col_9&quot;:&quot;48&quot;,&quot;id&quot;:47},{&quot;col_0&quot;:&quot;201216C&quot;,&quot;col_1&quot;:&quot;1.1&quot;,&quot;col_10&quot;:&quot;Long&quot;,&quot;col_11&quot;:&quot;Detected&quot;,&quot;col_12&quot;:&quot;2024MNRAS.527.5856A&quot;,&quot;col_2&quot;:&quot;56&quot;,&quot;col_3&quot;:&quot;144&quot;,&quot;col_4&quot;:&quot;70&quot;,&quot;col_5&quot;:&quot;200&quot;,&quot;col_6&quot;:&quot;range&quot;,&quot;col_7&quot;:&quot;9.83e-10&quot;,&quot;col_8&quot;:&quot;17&quot;,&quot;col_9&quot;:&quot;46.3&quot;,&quot;id&quot;:48}]" data-columns="[{&quot;index&quot;:0,&quot;simbad&quot;:true,&quot;type&quot;:&quot;string&quot;}]" data-searchable="true" data-perpage="15" data-sortable="true"></div>
 </section>
 <section id="column-definitions-and-notes" class="level2">
 <h2 class="anchored" data-anchor-id="column-definitions-and-notes">Column definitions and notes</h2>
@@ -1021,21 +661,6 @@ window.Quarto = {
 </ul>
 <p>The ASCII file uses tabs as delimiters, <code>NA</code> for unavailable values, and scientific notation (e.g.&nbsp;<code>5e-8</code>). <code>energy_kind</code> distinguishes a finite range, a strict lower threshold (<code>gt</code>), and pending values. Multiple reference IDs are separated by semicolons and match the BibTeX keys. GRB identifiers should be read as strings to retain leading zeros.</p>
 <p><strong>Important:</strong> The values are reproduced from the supplied compilation. Consult the original publications before using them for quantitative comparisons, as analysis assumptions (e.g.&nbsp;spectrum and redshift) may differ. No unit conversions or scientific corrections have been applied.</p>
-</section>
-<section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">References</h2>
-<ol type="1">
-<li><a href="https://ui.adsabs.harvard.edu/abs/2006ApJ...641L...9A">Flux Upper Limit on Gamma-Ray Emission by GRB 050713a from MAGIC Telescope Observations</a>. BibTeX key: <code>2006ApJ...641L...9A</code>.</li>
-<li><a href="https://ui.adsabs.harvard.edu/abs/2010A&amp;A...517A...5A">MAGIC observation of the GRB 080430 afterglow</a>. BibTeX key: <code>2010AeA...517A...5A</code>.</li>
-<li><a href="https://ui.adsabs.harvard.edu/abs/2014MNRAS.437.3103A">MAGIC upper limits on the GRB 090102 afterglow</a>. BibTeX key: <code>2014MNRAS.437.3103A</code>.</li>
-<li><a href="https://ui.adsabs.harvard.edu/abs/2009arXiv0907.0996G">MAGIC observation of GRB090102</a>. BibTeX key: <code>2009arXiv0907.0996G</code>.</li>
-<li><a href="https://ui.adsabs.harvard.edu/abs/2025A&amp;A...700A..96A">Testing the ubiquitous presence of very high energy emission in gamma-ray bursts with the MAGIC telescopes</a>. BibTeX key: <code>2025AeA...700A..96A</code>.</li>
-<li><a href="https://ui.adsabs.harvard.edu/abs/2021ApJ...908...90A">MAGIC Observations of the Nearby Short Gamma-Ray Burst GRB 160821B</a>. BibTeX key: <code>2021ApJ...908...90A</code>.</li>
-<li><a href="https://ui.adsabs.harvard.edu/abs/2019Natur.575..455M">Teraelectronvolt emission from the gamma-ray burst GRB 190114C</a>. BibTeX key: <code>2019Natur.575..455M</code>.</li>
-<li>MAGIC observations of relatively low luminosity long GRB 190829A and GRB 201015A (submitted for publication, 2026; no public link supplied). BibTeX key: <code>YusukeSuda2026</code>.</li>
-<li><a href="https://ui.adsabs.harvard.edu/abs/2022icrc.confE.797S">Observation of a relatively low luminosity long duration GRB 201015A by the MAGIC telescopes</a>. BibTeX key: <code>2022icrc.confE.797S</code>.</li>
-<li><a href="https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.5856A">MAGIC detection of GRB 201216C at z = 1.1</a>. BibTeX key: <code>2024MNRAS.527.5856A</code>.</li>
-</ol>
 
 
 
@@ -1664,6 +1289,435 @@ window.Quarto = {
     init();
   }
 })();
+</script>
+<script src="https://unpkg.com/tabulator-tables@5.5.2/dist/js/tabulator.min.js"></script>
+<script>
+(() => {
+  if (window.__quartoDynamicTablesInit) return;
+  window.__quartoDynamicTablesInit = true;
+
+  // Scales a numeric value and formats extreme magnitudes in exponential notation
+  function formatScaledNumber(val, factor = 1) {
+    if (val === null || val === undefined || val === "") return "";
+    const num = Number(val);
+    if (isNaN(num)) return String(val);
+
+    const converted = num * factor;
+    const abs = Math.abs(converted);
+    return (abs > 0 && (abs < 1e-3 || abs >= 1e4))
+      ? converted.toExponential(2)
+      : Number(converted.toFixed(4)).toString();
+  }
+
+  // Formats a scaled number as an inline LaTeX math string
+  function toLatexNumberString(val, factor = 1) {
+    if (val === null || val === undefined || val === "") return "";
+    if (isNaN(Number(val))) return String(val);
+    const formatted = formatScaledNumber(val, factor);
+    if (formatted.includes("e")) {
+      const [mantissa, exponent] = formatted.split("e");
+      return `$${mantissa} \\times 10^{${parseInt(exponent, 10)}}$`;
+    }
+    return `$${formatted}$`;
+  }
+
+  // Builds a unified Bootstrap-styled select control for header filters and unit switchers
+  function createSelectMenu(options, onChange, selectedValue = "") {
+    const select = document.createElement("select");
+    select.className = "form-select form-select-sm tabulator-unified-select";
+
+    options.forEach(opt => {
+      const optionEl = document.createElement("option");
+      const val = typeof opt === "object" ? opt.value : opt;
+      const lbl = typeof opt === "object" ? opt.label : opt;
+      optionEl.value = val;
+      optionEl.textContent = lbl;
+      if (String(val) === String(selectedValue)) optionEl.selected = true;
+      select.appendChild(optionEl);
+    });
+
+    select.addEventListener("click", e => e.stopPropagation());
+    select.addEventListener("change", e => onChange(e.target.value));
+    return select;
+  }
+
+  // Header controls composed with the column's display formatter.
+  const ColumnFeatures = {
+    dropdown: (colDef, colCfg, ctx) => {
+      const rawValues = [...new Set(ctx.rows.map(row => row[colCfg.field]).filter(Boolean))];
+      const options = [{ label: "All", value: "" }];
+      if (Array.isArray(colCfg.dropdown)) {
+        const accepted = colCfg.dropdown.map(choice => new Set(choice.values));
+        const valuesByCell = new Map(rawValues.map(value => [value, value.split(",").map(item => item.trim())]));
+        options.push(...colCfg.dropdown.map(({ label }, index) => ({ label, value: String(index) })));
+        colDef.headerFilterFunc = (selected, value) =>
+          selected === "" || (valuesByCell.get(value)?.some(item => accepted[selected].has(item)) ?? false);
+      } else {
+        options.push(...rawValues.sort().map(value => ({ label: value, value })));
+      }
+      colDef.headerFilter = (cell, onRendered, success) => createSelectMenu(options, success);
+    },
+
+    units: (colDef, colCfg, ctx) => {
+      if (!colCfg.units || !colCfg.map) return;
+
+      colDef.titleFormatter = () => {
+        const wrap = document.createElement("div");
+        wrap.className = "tabulator-title-wrap";
+
+        const label = document.createElement("span");
+        label.className = "fw-bold";
+        if (colCfg.isLatex) {
+          label.innerHTML = MathRenderer.get(colCfg.name);
+        } else {
+          label.textContent = colCfg.name;
+        }
+        wrap.appendChild(label);
+
+        const select = createSelectMenu(
+          colCfg.units,
+          async (val) => {
+            const factor = colCfg.map[val];
+            if (factor === undefined) return;
+            ctx.unitFactors[colCfg.index] = factor;
+
+            if (colCfg.isLatex) {
+              await MathRenderer.prepare(ctx.rows.map(r => ctx.formatValue(colCfg, r[colCfg.field])));
+            }
+            ctx.table.redraw(true);
+          },
+          colCfg.units[0]
+        );
+
+        wrap.appendChild(select);
+        return wrap;
+      };
+    }
+  };
+
+  // Builds an object preview from the catalog record and names used in this table.
+  function sourcePreview(object, tableNames) {
+    const card = document.createElement("div");
+    card.className = "dynamic-table-source-card";
+    if (object.thumbnail) {
+      const header = document.createElement("figure");
+      const image = document.createElement("img");
+      image.width = 480;
+      image.height = 240;
+      image.alt = `Optical sky field centered on ${object.main_id}`;
+      image.src = object.thumbnail;
+      const credit = document.createElement("figcaption");
+      credit.textContent = "DSS2 · STScI/NASA · CDS HiPS2FITS";
+      header.append(image, credit);
+      card.append(header);
+    }
+
+    const content = document.createElement("div");
+    content.className = "dynamic-table-source-details";
+    const names = document.createElement("div");
+    const link = document.createElement("a");
+    link.href = object.url;
+    link.textContent = object.main_id;
+    names.className = "dynamic-table-source-names";
+    names.append("Names: ", link);
+    for (const name of tableNames) {
+      if (name === object.main_id) continue;
+      names.append(", ", name);
+      names.tabIndex = 0;
+    }
+    content.appendChild(names);
+
+    const degrees = value => Number.isFinite(value) ? `${Number(value.toFixed(4))}°` : null;
+    const fields = [
+      ["Object type", object.object_type || object.otype],
+      ["RA (ICRS)", degrees(object.ra_deg)],
+      ["Dec (ICRS)", degrees(object.dec_deg)],
+      ["Redshift", object.redshift],
+      ["Distance", Number.isFinite(object.distance) ? `${object.distance} ${object.distance_unit}` : null]
+    ];
+    for (const [label, value] of fields) {
+      if (value === null || value === undefined || value === "") continue;
+      const line = document.createElement("div");
+      line.textContent = `${label}: ${value}`;
+      content.appendChild(line);
+    }
+    card.append(content);
+    return card;
+  }
+
+  // Controller managing Tabulator lifecycle and table-specific rendering.
+  class TabulatorTableController {
+    constructor(container, objectsByName) {
+      this.container = container;
+      this.objectsByName = objectsByName;
+      this.headers = JSON.parse(container.dataset.headers || "[]");
+      this.rows = JSON.parse(container.dataset.rows || "[]");
+      this.perPage = parseInt(container.dataset.perpage || "15", 10);
+      this.searchable = container.dataset.searchable !== "false";
+      this.sortable = container.dataset.sortable !== "false";
+
+      const rawConfig = JSON.parse(container.dataset.columns || "[]");
+      this.unitFactors = {};
+      this.columnConfigs = this.headers.map((h, idx) => {
+        const cfg = rawConfig.find(c => c.index === idx) || {};
+        this.unitFactors[idx] = (cfg.units && cfg.map) ? (cfg.map[cfg.units[0]] ?? 1) : 1;
+        return {
+          ...cfg,
+          index: idx,
+          name: cfg.header || h,
+          field: "col_" + idx,
+          isLatex: Boolean(cfg.latex || cfg.latexnum)
+        };
+      });
+
+      this.table = null;
+      this.init();
+    }
+
+    // Computes a cell's pre-LaTeX display string based on column type and active unit factor
+    formatValue(colCfg, rawVal) {
+      if (colCfg.type === "number") {
+        const factor = this.unitFactors[colCfg.index];
+        return colCfg.latexnum
+          ? toLatexNumberString(rawVal, factor)
+          : formatScaledNumber(rawVal, factor);
+      }
+      return rawVal ?? "";
+    }
+
+    // Collects all initial LaTeX strings across headers and cells for batch rendering
+    collectInitialLatexStrings() {
+      const strings = [];
+      this.columnConfigs.forEach(cfg => {
+        if (!cfg.isLatex) return;
+        strings.push(cfg.name);
+        this.rows.forEach(r => strings.push(this.formatValue(cfg, r[cfg.field])));
+      });
+      return strings;
+    }
+
+    // Hides the pagination footer when all active rows fit within the current page size
+    syncPagination() {
+      if (!this.table) return;
+      const footer = this.table.element?.querySelector(".tabulator-footer");
+      if (!footer) return;
+
+      const activeRows = this.table.getDataCount("active");
+      const pageSize = this.table.getPageSize();
+      footer.style.display = activeRows > pageSize ? "" : "none";
+    }
+
+    // Synchronizes pagination visibility and multi-line row borders
+    syncUI() {
+      this.syncPagination();
+      this.table?.getRows("visible").forEach(row => row.normalizeHeight());
+    }
+
+    // Installs source previews for dynamically rendered cells using Quarto's Tippy.
+    bindSourcePreviews() {
+      const namesByObject = new Map();
+      for (const { field, simbad } of this.columnConfigs) {
+        if (!simbad) continue;
+        for (const row of this.rows) {
+          const object = this.objectsByName.get(row[field]);
+          if (!object) continue;
+          if (!namesByObject.has(object)) namesByObject.set(object, new Set());
+          namesByObject.get(object).add(row[field]);
+        }
+      }
+      if (!namesByObject.size || !window.tippy?.delegate) return false;
+
+      window.tippy.delegate(this.container, {
+        target: ".dynamic-table-source-preview",
+        trigger: "mouseenter click",
+        interactive: true,
+        appendTo: () => document.body,
+        theme: "quarto",
+        arrow: false,
+        placement: "bottom-start",
+        maxWidth: "min(320px, calc(100vw - 24px))",
+        role: "dialog",
+        content: button => {
+          const object = this.objectsByName.get(button.textContent);
+          return object ? sourcePreview(object, namesByObject.get(object)) : "";
+        },
+        onCreate(instance) {
+          if (!instance.reference.matches(".dynamic-table-source-preview")) return;
+          instance.popper.querySelector("[role=dialog]")?.setAttribute("aria-label", "SIMBAD source details");
+          const dismiss = event => {
+            if (event.key !== "Escape" || !instance.state.isVisible) return;
+            event.stopPropagation();
+            instance.hide();
+            instance.reference.focus();
+          };
+          instance.reference.addEventListener("keydown", dismiss);
+          instance.popper.addEventListener("keydown", dismiss);
+        },
+        onShow: instance => { this.activeSourcePreview = instance; },
+        onHide: instance => {
+          if (this.activeSourcePreview === instance) this.activeSourcePreview = null;
+        }
+      });
+      return true;
+    }
+
+    // Keeps table preview clicks in place while preserving visible bibliography links.
+    bindPreviewClicks(hiddenCitations, sourcePreviews) {
+      if (!hiddenCitations && !sourcePreviews) return;
+      this.container.addEventListener("click", event => {
+        if (hiddenCitations) {
+          const citation = event.target.closest('a[role="doc-biblioref"]');
+          if (citation) {
+            event.preventDefault();
+            citation._tippy?.show();
+            return;
+          }
+        }
+        const button = event.target.closest(".dynamic-table-source-preview");
+        if (button && event.detail === 0) {
+          requestAnimationFrame(() => {
+            const preview = button._tippy;
+            if (preview?.state.isVisible) preview.popper.querySelector("a").focus();
+          });
+        }
+      });
+    }
+
+    // Initializes math cache, Tabulator instance, and search filter
+    async init() {
+      const latexStrings = this.collectInitialLatexStrings();
+      if (latexStrings.length > 0) {
+        await MathRenderer.prepare(latexStrings);
+      }
+      const references = this.container.nextElementSibling;
+      const source = references?.querySelector(":scope > .dynamic-table-citations");
+      const citations = new Map(Array.from(source?.children ?? [], node => [node.dataset.citationCell, node]));
+      const sourcePreviews = this.bindSourcePreviews();
+      this.bindPreviewClicks(Boolean(source && references.hidden), sourcePreviews);
+      source?.remove();
+
+      let searchInput = null;
+      if (this.searchable) {
+        const topBar = document.createElement("div");
+        topBar.className = "d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2";
+        topBar.innerHTML = '<input type="text" class="form-control form-control-sm tabulator-search-input" style="width:220px;" placeholder="Search table...">';
+        this.container.appendChild(topBar);
+        searchInput = topBar.querySelector(".tabulator-search-input");
+      }
+
+      const tableDiv = document.createElement("div");
+      this.container.appendChild(tableDiv);
+
+      const columns = this.columnConfigs.map(colCfg => {
+        const colDef = {
+          title: colCfg.name,
+          field: colCfg.field,
+          maxWidth: 320,
+          headerSort: colCfg.sortable !== undefined ? colCfg.sortable : this.sortable,
+          sorter: colCfg.type === "number" ? "number" : "string",
+          sorterParams: { alignEmptyValues: "bottom" },
+          headerHozAlign: "left"
+        };
+
+        if (colCfg.isLatex && !colCfg.units) {
+          colDef.titleFormatter = () => MathRenderer.get(colCfg.name);
+        }
+
+        if (colCfg.inspire) {
+          colDef.formatter = cell => citations.get(`${cell.getRow().getIndex()}-${colCfg.field}`)
+            ?? document.createTextNode(cell.getValue() ?? "");
+        } else if (colCfg.simbad) {
+          colDef.formatter = cell => {
+            const name = cell.getValue() ?? "";
+            const object = this.objectsByName.get(name);
+            if (!object) return document.createTextNode(name);
+            if (!sourcePreviews) {
+              const link = document.createElement("a");
+              link.href = object.url;
+              link.textContent = name;
+              return link;
+            }
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "btn btn-link p-0 border-0 align-baseline dynamic-table-source-preview";
+            button.setAttribute("aria-haspopup", "dialog");
+            button.textContent = name;
+            return button;
+          };
+        } else if (colCfg.isLatex) {
+          colDef.formatter = cell => MathRenderer.get(this.formatValue(colCfg, cell.getValue()));
+        } else if (colCfg.type === "number") {
+          colDef.formatter = cell => this.formatValue(colCfg, cell.getValue());
+        }
+
+        if (colCfg.dropdown) ColumnFeatures.dropdown(colDef, colCfg, this);
+        if (colCfg.units) ColumnFeatures.units(colDef, colCfg, this);
+
+        return colDef;
+      });
+
+      this.table = new Tabulator(tableDiv, {
+        data: this.rows,
+        columns: columns,
+        layout: "fitData",
+        renderVertical: "basic",
+        responsiveLayout: false,
+        pagination: "local",
+        paginationSize: this.perPage,
+        paginationSizeSelector: [10, 15, 25, 50],
+        movableColumns: false
+      });
+
+      if (sourcePreviews) this.table.on("renderStarted", () => this.activeSourcePreview?.hide());
+      this.table.on("renderComplete", () => this.syncUI());
+
+      if (searchInput) {
+        let searchTimer = null;
+        const fields = this.columnConfigs.map(c => c.field);
+        const rowSearchIndex = new WeakMap();
+        const getRowText = (row) => {
+          let text = rowSearchIndex.get(row);
+          if (text === undefined) {
+            text = fields.map(f => row[f] ?? "").join("\0").toLowerCase();
+            rowSearchIndex.set(row, text);
+          }
+          return text;
+        };
+
+        searchInput.addEventListener("input", (e) => {
+          clearTimeout(searchTimer);
+          const query = e.target.value.toLowerCase().trim();
+          searchTimer = setTimeout(() => {
+            if (query === "") {
+              this.table.clearFilter();
+            } else {
+              this.table.setFilter(data => getRowText(data).includes(query));
+            }
+          }, 150);
+        });
+      }
+    }
+  }
+
+  function initDynamicTables() {
+    const sources = document.getElementById("dynamic-table-simbad-objects");
+    const objectsByName = new Map();
+    if (sources) {
+      for (const object of Object.values(JSON.parse(sources.textContent))) {
+        for (const name of object.names) objectsByName.set(name, object);
+      }
+    }
+    document.querySelectorAll(".tabulator-container-wrap").forEach(el => new TabulatorTableController(el, objectsByName));
+  }
+
+  if (document.readyState === "loading") {
+    // Quarto initializes citations on document before the event bubbles to window.
+    window.addEventListener("DOMContentLoaded", initDynamicTables, {once: true});
+  } else {
+    initDynamicTables();
+  }
+})();
+
 </script>
 
 
