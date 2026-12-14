@@ -357,10 +357,10 @@ end
 local CATALOG_FAILURE_LIMIT = 3
 
 -- Spaces requests and pauses an unavailable service for the current build.
-function U.fetch_catalog(url, limits, state, decode)
+function U.fetch_catalog(url, limits, state, decode, request)
     if (state.failures or 0) >= CATALOG_FAILURE_LIMIT then return end
 
-    local ok, mime_or_error, body = pcall(pandoc.mediabag.fetch, url)
+    local ok, mime_or_error, body = pcall(request or pandoc.mediabag.fetch, url)
     local result, reason
     if ok then
         result, reason = decode(body, mime_or_error)

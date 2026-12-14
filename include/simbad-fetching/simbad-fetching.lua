@@ -18,13 +18,24 @@ local SIMBAD_FIELD_ORDER = {
     "ra_deg", "dec_deg", "redshift", "distance", "distance_unit", "update_date"
 }
 
+-- Requests a cutout using curl's HTTPS client.
+local function request_thumbnail(url)
+    local response = pandoc.pipe("curl", {
+        "--fail", "--silent", "--show-error", "--http1.1",
+        "--connect-timeout", "10", "--max-time", "20",
+        "--write-out", "\n%{content_type}", "--", url
+    }, "")
+    local body, mime = response:match("^(.*)\n([^\r\n]*)$")
+    return mime, body
+end
+
 -- Downloads and caches a survey cutout.
 local function save_simbad_thumbnail(name, object, state)
     local query = SKY_CUTOUT_QUERY .. string.format("&ra=%.10f&dec=%.10f", object.ra_deg, object.dec_deg)
     local jpeg, reason = U.fetch_catalog(SKY_CUTOUT_API .. query, SKY_CUTOUT_LIMITS, state, function(body, mime)
         if body:sub(1, 3) == string.char(255, 216, 255) then return body end
         return nil, string.format("expected JPEG, received %s (%d bytes)", mime, #body)
-    end)
+    end, request_thumbnail)
     if not jpeg then
         if reason then
             io.stderr:write(string.format("[%s] Warning: Could not download the sky thumbnail for %s: %s\n",
