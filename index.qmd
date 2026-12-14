@@ -20,7 +20,7 @@ Compilation of published observational results from the MAGIC Collaboration, inc
 src: data/table.dat
 delimiter: whitespace
 comment: "#"
-header-row: first
+header-row: true
 searchable: true
 sortable: true
 per-page: 15
