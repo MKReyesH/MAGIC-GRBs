@@ -24,19 +24,19 @@ header-row: first
 searchable: true
 sortable: true
 per-page: 15
-col 0: header="Source", value="[GRB {input}]{.simbad}"
-col 1: header=$z$
-col 2: header=$t_\text{delay}$
-col 3: header=$t_\text{obs}$
-col 4: header=$E_\text{min}$, units(GeV:1)
-col 5: header=$E_\text{max}$, units(GeV:1)
-col 6: header="Energy kind", filter
-col 7: header=$F_\text{max}$, units(erg/cm^2/s:1)
-col 8: header=$z_\text{dmin}$
-col 9: header=$z_\text{dmax}$
-col 10: header="Type", filter
-col 11: header="Detection", filter
-col 12: header="Reference", value="[@{input}]"
+col 0: header="Source", string, value="[GRB {input}]{.simbad}"
+col 1: header=$z$, number
+col 2: header=$t_\text{delay}$, number
+col 3: header=$t_\text{obs}$, number
+col 4: header=$E_\text{min}$, number, units(GeV:1)
+col 5: header=$E_\text{max}$, number, units(GeV:1)
+col 6: header="Energy kind", string, filter
+col 7: header=$F_\text{max}$, number, units(erg/cm^2/s:1)
+col 8: header=$z_\text{dmin}$, number
+col 9: header=$z_\text{dmax}$, number
+col 10: header="Type", filter, string
+col 11: header="Detection", number, filter
+col 12: header="Reference", string, value="[@{input}]"
 ~~~
 
 ## Column definitions and notes
