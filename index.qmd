@@ -36,7 +36,7 @@ col 8: header=$z_\text{dmin}$, number
 col 9: header=$z_\text{dmax}$, number
 col 10: header="Type", filter, string
 col 11: header="Detection", number, filter
-col 12: header="Reference", string, value="[@{input}]"
+col 12: header="Reference", string, value(sep: ";")="[@{input}]"
 ~~~
 
 ## Column definitions and notes
