@@ -1,5 +1,5 @@
 ---
-title: 'MAGIC-GRBs-Table-Universe-2026 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24177932.svg)](https://doi.org/10.5281/zenodo.24177932)'
+title: MAGIC-GRBs-Table-Universe-2026   [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24177932.svg)](https://doi.org/10.5281/zenodo.24177932)'
 ---
 
 Table 1 of the paper "Gamma-ry Bursts Observations with The MAGIC Florian Goebel Telescopes". 
@@ -17,22 +17,26 @@ Compilation of published observational results from the MAGIC Collaboration, inc
 ## Observational results
 
 ~~~ {.dynamic-table}
-src: data/table.csv
+src: data/table.dat
+delimiter: whitespace
+comment: "#"
+header-row: first
 searchable: true
-show-biblio: expanded
-col 0: simbad, header="Source"
-col 1: number, header=$z$, latex
-col 2: number, header=$t_\text{delay}$, latex
-col 3: number, header=$t_\text{obs}$, latex
-col 4: number, header=$E_\text{min}$, latex, units(GeV:1)
-col 5: number, header=$E_\text{max}$, latex, unit(GeV:1)
-col 6: number, header="Energy kind", latex, dropdown
-col 7: number, header=$F_\text{max}$, latex, units(erg/cm^2/s:1)
-col 8: number, header=$z_\text{dmin}$, latex
-col 9: number, header=$z_\text{dmax}$, latex
-col 10: string, header="Type", dropdown
-col 11: string, header="Detection", dropdown
-col 12: inspire, header="Reference"
+sortable: true
+per-page: 15
+col 0: header="Source", value="[GRB {input}]{.simbad}"
+col 1: header=$z$
+col 2: header=$t_\text{delay}$
+col 3: header=$t_\text{obs}$
+col 4: header=$E_\text{min}$, units(GeV:1)
+col 5: header=$E_\text{max}$, unit(GeV:1)
+col 6: header="Energy kind", filter
+col 7: header=$F_\text{max}$, units(erg/cm^2/s:1)
+col 8: header=$z_\text{dmin}$
+col 9: header=$z_\text{dmax}$
+col 10: header="Type", filter
+col 11: header="Detection", filter
+col 12: header="Reference", value="[@{input}]"
 ~~~
 
 ## Column definitions and notes

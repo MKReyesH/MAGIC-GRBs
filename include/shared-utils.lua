@@ -4,6 +4,21 @@
 
 local U = {}
 
+local CACHE_DIR = os.getenv("CACHE_DIR")
+if CACHE_DIR == "" then CACHE_DIR = nil end
+
+local DATA_FORMAT_DEFAULTS = { delimiter = "tab", comment = "#" }
+local DATA_FORMATS_BY_EXTENSION = {
+    csv = { delimiter = "," },
+    tsv = { delimiter = "tab" }
+}
+
+local DELIMITER_RUNS = {
+    tab = "\t+",
+    space = " +",
+    whitespace = "[ \t]+"
+}
+
 U._file_cache = {}
 U._math_enabled = setmetatable({}, { __mode = "k" })
 
@@ -76,7 +91,7 @@ function U.read_asset(path, tag)
 end
 
 -- Opens a data file relative to working directory, project root (from include/<feature>/), or active document
-function U.open_data_file(src, script_dir)
+local function open_data_file(src, script_dir)
     local file = io.open(src, "r")
     if file then return file end
 
@@ -95,6 +110,129 @@ function U.open_data_file(src, script_dir)
     end
 
     return nil
+end
+
+-- Resolves an exact delimiter or a named run of separator characters.
+local function data_delimiter(option, fail)
+    local run = DELIMITER_RUNS[option]
+    if run then return run, true end
+    if option == [["\t"]] then return "\t" end
+
+    local delimiter = U.strip_quotes(option)
+    if delimiter == "" or delimiter:find('["\r\n]') then
+        fail(string.format("invalid delimiter %s", option))
+    end
+    return delimiter
+end
+
+-- Yields records and their starting lines, including multiline quoted fields
+local function delimited_records(file, delimiter, runs, comment, fail)
+    local leading_run = runs and ("^" .. delimiter .. "()")
+    local lines = file:lines()
+    local line_number = 0
+
+    local function read_line()
+        local line = lines()
+        if line == nil then return end
+        line_number = line_number + 1
+        return (line:gsub("\r$", ""))
+    end
+
+    local function field_boundary(line, pos)
+        local first, last = line:find(delimiter, pos, not runs)
+        if first then return first, last + 1 end
+        return #line + 1
+    end
+
+    local function read_quoted_field(line, pos)
+        local chunks, start_line = {}, line_number
+        while true do
+            local quote = line:find('"', pos, true)
+            if not quote then
+                chunks[#chunks + 1] = line:sub(pos) .. "\n"
+                line = read_line()
+                if not line then fail("unterminated quoted field", start_line) end
+                pos = 1
+            elseif line:sub(quote + 1, quote + 1) == '"' then
+                chunks[#chunks + 1] = line:sub(pos, quote)
+                pos = quote + 2
+            else
+                chunks[#chunks + 1] = line:sub(pos, quote - 1)
+                return table.concat(chunks), line, quote + 1
+            end
+        end
+    end
+
+    local function is_comment(line)
+        if comment == "" then return false end
+        local first = line:match("^[ \t]*()")
+        return line:sub(first, first + #comment - 1) == comment
+    end
+
+    return function()
+        local line, pos
+        repeat
+            line = read_line()
+            if not line then return end
+            pos = leading_run and line:match(leading_run) or 1
+        until pos <= #line and not is_comment(line)
+
+        local fields, start_line = {}, line_number
+        while true do
+            local value, boundary, next_pos
+            if line:sub(pos, pos) == '"' then
+                value, line, pos = read_quoted_field(line, pos + 1)
+                boundary, next_pos = field_boundary(line, pos)
+                if boundary ~= pos then
+                    fail("expected a delimiter or end of record after the closing quote", line_number)
+                end
+            else
+                boundary, next_pos = field_boundary(line, pos)
+                value = line:sub(pos, boundary - 1)
+                if value:find('"', 1, true) then
+                    fail("unexpected double quote in an unquoted field", line_number)
+                end
+            end
+            fields[#fields + 1] = value
+            if not next_pos or (runs and next_pos > #line) then return fields, start_line end
+            pos = next_pos
+        end
+    end
+end
+
+-- Opens a delimited file and marks the header record for its caller.
+function U.open_data_records(options, script_dir, tag, default_header_row)
+    local src = U.strip_quotes(options.src)
+    local extension = src:match("%.([^./\\]+)$")
+    local format = DATA_FORMATS_BY_EXTENSION[(extension or ""):lower()] or {}
+
+    local function fail(message, line)
+        local location = line and string.format("%s:%d", src, line) or src
+        error(string.format("[%s] %s: %s", tag, location, message), 0)
+    end
+
+    local delimiter, runs = data_delimiter(options.delimiter or format.delimiter or DATA_FORMAT_DEFAULTS.delimiter, fail)
+    local comment = U.strip_quotes(options.comment or format.comment or DATA_FORMAT_DEFAULTS.comment)
+    local header_row = options["header-row"] or default_header_row
+    if header_row ~= "first" and header_row ~= "none" then
+        fail(string.format("header-row must be first or none (got '%s')", header_row))
+    end
+
+    local file = open_data_file(src, script_dir)
+    if not file then fail("cannot open data file") end
+    local next_record = delimited_records(file, delimiter, runs, comment, fail)
+    local width
+    local function read_record()
+        local fields, line = next_record()
+        if not fields then return end
+        local is_header = not width and header_row == "first"
+        if width and #fields ~= width then
+            fail(string.format("expected %d fields, found %d", width, #fields), line)
+        end
+        width = #fields
+        return fields, line, is_header
+    end
+    return read_record, file
 end
 
 -- Injects HTML into a Quarto document location ('in-header' or 'after-body')
@@ -175,6 +313,95 @@ function U.inject_widget(doc, name, script_dir, opts)
         end
         U.inject_after_body(doc, table.concat(body_parts, "\n"))
     end
+end
+
+-- Percent-encodes URL query strings
+function U.url_encode(str)
+    return (str:gsub("([^%w%-_%.~])", function(c)
+        return string.format("%%%02X", string.byte(c))
+    end))
+end
+
+function U.cache_path(name)
+    return CACHE_DIR and pandoc.path.join({CACHE_DIR, name})
+end
+
+local function read_file(path)
+    if not path then return end
+    local file, err, code = io.open(path, "rb")
+    if not file then
+        if code == 2 then return end
+        error(err, 0)
+    end
+    local handle <close> = file
+    return assert(handle:read("*a"))
+end
+
+local function write_file(path, content)
+    pandoc.system.make_directory(pandoc.path.directory(path), true)
+    local temp_path = path .. ".tmp"
+    local file = assert(io.open(temp_path, "wb"))
+    assert(file:write(content))
+    assert(file:close())
+    assert(os.rename(temp_path, path))
+end
+
+function U.read_cache(name)
+    return read_file(U.cache_path(name))
+end
+
+function U.write_cache(name, content)
+    write_file(U.cache_path(name), content)
+end
+
+-- Spaces requests across pages as well as within a page.
+function U.fetch_catalog(url, limits)
+    local ok, _, body = pcall(pandoc.mediabag.fetch, url)
+    local cooldown = (not ok and limits.failure_cooldown) or limits.cooldown
+    if cooldown > 0 then pandoc.pipe("sleep", {tostring(cooldown)}, "") end
+    if ok then return body end
+end
+
+-- Fetches each missing or refreshable key at most once in the current build.
+function U.update_catalog(keys, records, checked, fetch_batch, tag, batch_size, needs_refresh)
+    local pending = {}
+    for _, key in ipairs(keys) do
+        if not checked[key] and (not records[key] or (needs_refresh and needs_refresh(records[key]))) then
+            pending[#pending + 1] = key
+            checked[key] = true
+        end
+    end
+
+    local updated = {}
+    for first = 1, #pending, batch_size do
+        local last = math.min(first + batch_size - 1, #pending)
+        local batch = { table.unpack(pending, first, last) }
+        local found = fetch_batch(batch)
+        if found then
+            for _, key in ipairs(batch) do
+                if found[key] and found[key] ~= records[key] then
+                    records[key] = found[key]
+                    updated[#updated + 1] = key
+                end
+            end
+        else
+            io.stderr:write(string.format("[%s] Warning: Catalog lookup failed for %s.\n", tag, table.concat(batch, ", ")))
+        end
+    end
+    return updated, #pending > 0
+end
+
+-- Shares lookup checks across documents during a deployment.
+function U.with_catalog_checks(catalog, update)
+    local path = U.cache_path("../checked.json")
+    local saved = read_file(path)
+    local checked = saved and pandoc.json.decode(saved) or {}
+    checked[catalog] = checked[catalog] or {}
+    local result, attempted = update(checked[catalog])
+    if path and attempted then
+        write_file(path, pandoc.json.encode(checked))
+    end
+    return result
 end
 
 return U
