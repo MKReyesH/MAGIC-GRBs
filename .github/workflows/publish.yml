@@ -41,6 +41,15 @@ jobs:
           mkdir -p "$output_dir/cache"
           cp -R "$CACHE_DIR/." "$output_dir/cache"
 
+      - name: Test CDS thumbnail connection
+        continue-on-error: true
+        run: |
+          curl --fail --silent --show-error --http1.1 \
+          --connect-timeout 10 --max-time 20 \
+          --output "$RUNNER_TEMP/cds-probe.jpg" \
+          --write-out 'HTTP %{http_code}, %{content_type}, %{size_download} bytes\n' \
+          'https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=480&height=240&projection=TAN&fov=0.25&format=jpg&ra=320.5397083333&dec=77.0748611111'
+
       - name: Publish to GitHub Pages
         uses: quarto-dev/quarto-actions/publish@v2
         with:
